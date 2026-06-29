@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Laboratory</title>
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="logo-section">
+            <div class="logo-circle">🧪</div>
+
+            <h1>ROYAL LABORATORY</h1>
+
+            <p>
+                Accurate Reports • Trusted Care
+            </p>
+
+            <span>
+                Banigandlapadu • Yerrupalem • Khammam
+            </span>
+        </div>
+
+        <div class="form-section">
+
+            <input type="text" placeholder="Username">
+
+            <input type="password" placeholder="Password">
+
+            <button onclick="window.location.href='dashboard.html'">
+                ACCESS DASHBOARD
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+
+if(
+localStorage.getItem("loggedIn")
+!== "true"
+){
+
+window.location.href =
+"login.html";
+
+}
+
+</script>
+</body>
+</html>

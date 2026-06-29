@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ROYAL LABORATORY - Bilirubin</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<div class="cbc-layout">
+
+<div class="entry-panel">
+
+<h2>Bilirubin Report Entry</h2>
+
+<input id="patientName" type="text" placeholder="Patient Name">
+
+<input id="age" type="text" placeholder="Age">
+
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input id="doctor" type="text" placeholder="Referred By">
+
+<input id="reportDate" type="date">
+
+<hr>
+
+<h3>Serum Bilirubin</h3>
+
+<input
+id="totalBilirubin"
+type="number"
+step="0.1"
+placeholder="Total Bilirubin">
+
+<input
+id="directBilirubin"
+type="number"
+step="0.1"
+placeholder="Direct Bilirubin">
+
+<input
+id="indirectBilirubin"
+type="number"
+step="0.1"
+placeholder="Indirect Bilirubin">
+
+<button onclick="generateBilirubin()">
+Update Preview
+</button>
+
+<button onclick="saveBilirubinReport()">
+Save Report
+</button>
+
+<button onclick="printReport()">
+Print Report
+</button>
+
+</div>
+
+<div class="preview-panel">
+
+<div id="reportPreview">
+
+<div class="report-paper">
+
+<h2 style="text-align:center;">
+ROYAL LABORATORY
+</h2>
+
+<hr>
+
+<h3>Bilirubin Report Preview</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="bilirubin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>View Report</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="preview-panel">
+
+<div style="margin-bottom:20px;display:flex;gap:10px;">
+
+<button onclick="window.location.href='patient-history.html'">
+← Back
+</button>
+
+<button onclick="window.print()">
+🖨 Print Report
+</button>
+
+<button onclick="downloadPDF()">
+⬇ Download PDF
+</button>
+
+</div>
+
+<div id="reportPreview">
+
+Loading Report...
+
+</div>
+
+</div>
+
+<script src="view-report.js"></script>
+
+<script>
+
+function downloadPDF(){
+
+const element =
+document.getElementById("reportPreview");
+
+const patientId =
+new URLSearchParams(window.location.search)
+.get("patientId") || "REPORT";
+
+html2pdf()
+.set({
+margin: 5,
+filename: patientId + "_Report.pdf",
+image: {
+type: "jpeg",
+quality: 1
+},
+html2canvas: {
+scale: 2
+},
+jsPDF: {
+unit: "mm",
+format: "a4",
+orientation: "portrait"
+}
+})
+.from(element)
+.save();
+
+}
+
+</script>
+
+</body>
+
+</html>

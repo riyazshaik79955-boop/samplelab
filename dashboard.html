@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Laboratory Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <img src="LOGO LAB.jpeg" alt="Royal Laboratory Logo">
+        </div>
+
+        <ul>
+
+            <li onclick="window.location.href='dashboard.html'">
+                🏠 Dashboard
+            </li>
+
+            <li onclick="window.location.href='new-report.html'">
+                ➕ New Report
+            </li>
+<li onclick="window.location.href='patient-history.html'">
+    🔍 Patient Search
+</li>
+
+
+            <li onclick="window.location.href='patient-history.html'">
+                📜 Patient History
+            </li>
+
+            <li>
+                📄 Reports
+            </li>
+
+            <li>
+                🧪 Test Templates
+            </li>
+
+            <li>
+                ⚙️ Settings
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h1>ROYAL LABORATORY</h1>
+
+            <div class="user">
+                👨 Riyaz
+            </div>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2 id="totalPatients">0</h2>
+                <p>Total Patients</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalReports">0</h2>
+                <p>Total Reports</p>
+            </div>
+
+            <div class="card">
+                <h2 id="todayReports">0</h2>
+                <p>Today's Reports</p>
+            </div>
+
+        </div>
+
+        <div class="new-report">
+
+            <h2>Create New Report</h2>
+
+            <button onclick="window.location.href='new-report.html'">
+                + NEW REPORT
+            </button>
+
+        </div>
+
+        <div class="new-report" style="margin-top:20px;">
+
+            <h2>Recent Reports</h2>
+
+            <table id="reportsTable" style="width:100%;margin-top:20px;">
+
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Patient Name</th>
+                        <th>Date</th>
+                        <th>Test</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
+<button onclick="logout()">
+Logout
+</button>
+
+<script>
+
+function logout(){
+
+localStorage.removeItem(
+"loggedIn"
+);
+
+window.location.href =
+"login.html";
+
+}
+
+</script>

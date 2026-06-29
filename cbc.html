@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ROYAL LABORATORY - CBC</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="cbc-layout">
+
+    <!-- LEFT ENTRY PANEL -->
+
+    <div class="entry-panel">
+
+        <h2>CBC Report Entry</h2>
+
+        <input id="patientName" type="text" placeholder="Patient Name">
+
+        <input id="age" type="text" placeholder="Age">
+
+        <select id="gender">
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <input id="doctor" type="text" placeholder="Referred By">
+
+        <input id="reportDate" type="date">
+
+        <hr>
+
+        <h3>Haematology Parameters</h3>
+
+        <input id="hb" type="text" placeholder="Haemoglobin">
+
+        <input id="tc" type="text" placeholder="Total Count (TC)">
+
+        <input id="neutrophils" type="text" placeholder="Neutrophils">
+
+        <input id="lymphocytes" type="text" placeholder="Lymphocytes">
+
+        <input id="eosinophils" type="text" placeholder="Eosinophils">
+
+        <input id="monocytes" type="text" placeholder="Monocytes">
+
+        <input id="esr" type="text" placeholder="ESR">
+
+        <input id="rbc" type="text" placeholder="RBC Count">
+
+        <input id="pcv" type="text" placeholder="PCV">
+
+        <input id="mcv" type="text" placeholder="MCV">
+
+        <input id="mch" type="text" placeholder="MCH">
+
+        <input id="mchc" type="text" placeholder="MCHC">
+
+        <input id="aec" type="text" placeholder="AEC">
+
+        <input id="platelets" type="text" placeholder="Platelet Count">
+
+        <button onclick="generateCBC()">
+    Update Preview
+</button>
+
+<button onclick="saveCBCReport()">
+    Save Report
+</button>
+
+<button onclick="printReport()">
+    Print Report
+</button>
+    </div>
+
+    <!-- RIGHT REPORT PREVIEW -->
+
+    <div class="preview-panel">
+
+        <div id="reportPreview">
+
+            <div class="report-paper">
+
+                <div class="report-header">
+
+                    <img src="LOGO LAB.jpeg" class="report-logo">
+
+                    <div class="lab-details">
+
+                        <h1>ROYAL LABORATORY</h1>
+
+                        <p>
+                            Banigandlapadu, Yerrupalem Mandal<br>
+                            Khammam District, Telangana
+                        </p>
+
+                        <p>
+                            Ph: 9908304515 | 8639196426
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="patient-details">
+
+                    <table width="100%">
+
+                        <tr>
+                            <td><b>Patient Name:</b></td>
+                            <td>________________</td>
+
+                            <td><b>Patient ID:</b></td>
+                            <td>RLXXXXXX-001</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Age / Gender:</b></td>
+                            <td>________________</td>
+
+                            <td><b>Report Date:</b></td>
+                            <td>________________</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Referred By:</b></td>
+                            <td>________________</td>
+
+                            <td><b>Status:</b></td>
+                            <td>Completed</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <div class="report-title">
+                    COMPLETE BLOOD PICTURE (CBC)
+                </div>
+
+                <table class="cbc-table">
+
+                    <tr>
+                        <th>TEST DESCRIPTION</th>
+                        <th>RESULT</th>
+                        <th>UNITS</th>
+                        <th>BIOLOGICAL REFERENCE RANGE</th>
+                    </tr>
+
+                    <tr><td>Haemoglobin</td><td>--</td><td>gm%</td><td>12 - 16</td></tr>
+                    <tr><td>Total Count (TC)</td><td>--</td><td>cells/cu.mm</td><td>4000 - 11000</td></tr>
+                    <tr><td>Neutrophils</td><td>--</td><td>%</td><td>40 - 75</td></tr>
+                    <tr><td>Lymphocytes</td><td>--</td><td>%</td><td>20 - 45</td></tr>
+                    <tr><td>Eosinophils</td><td>--</td><td>%</td><td>1 - 6</td></tr>
+                    <tr><td>Monocytes</td><td>--</td><td>%</td><td>2 - 10</td></tr>
+                    <tr><td>ESR</td><td>--</td><td>mm/hr</td><td>0 - 15</td></tr>
+                    <tr><td>RBC Count</td><td>--</td><td>mill/cu.mm</td><td>4.5 - 5.5</td></tr>
+                    <tr><td>PCV</td><td>--</td><td>%</td><td>40 - 50</td></tr>
+                    <tr><td>MCV</td><td>--</td><td>fL</td><td>80 - 100</td></tr>
+                    <tr><td>MCH</td><td>--</td><td>pg</td><td>27 - 34</td></tr>
+                    <tr><td>MCHC</td><td>--</td><td>g/dL</td><td>32 - 36</td></tr>
+                    <tr><td>AEC</td><td>--</td><td>cells/cu.mm</td><td>40 - 400</td></tr>
+                    <tr><td>Platelet Count</td><td>--</td><td>Lakhs/cu.mm</td><td>1.5 - 4.5</td></tr>
+
+                </table>
+
+                <br><br>
+
+                <center>
+                    -------- End of Report --------
+                </center>
+
+                <br><br><br>
+
+                <div style="display:flex;justify-content:space-between;">
+
+                    <div>
+                        <b>Lab Incharge</b><br><br>
+                        <b>RIYAZ</b>
+                    </div>
+
+                    <div>
+                        <b>Signature</b><br><br>
+                        __________________
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

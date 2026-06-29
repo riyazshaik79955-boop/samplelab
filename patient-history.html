@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Patient History</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="main-content">
+
+<h1>Patient History</h1>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Patient ID or Name"
+style="width:100%;padding:12px;margin-bottom:20px;"
+>
+
+<table id="historyTable" style="width:100%;">
+<thead>
+<tr>
+<th>Patient ID</th>
+<th>Patient Name</th>
+<th>Date</th>
+<th>Test</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+</tbody>
+
+</table>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="patient-history.js"></script>
+
+</body>
+</html>
